@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naamvallen Oefenen - Duits</title>
+<style>
+  :root {
+    --blauw: #1e3a8a;
+    --blauw-licht: #dbeafe;
+    --groen: #15803d;
+    --groen-licht: #dcfce7;
+    --rood: #b91c1c;
+    --rood-licht: #fee2e2;
+    --grijs: #f8fafc;
+    --rand: #cbd5e1;
+    --tekst: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 300px);
+    color: var(--tekst);
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--blauw);
+    margin: 0 0 8px;
+  }
+  h1 span {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--blauw);
+  }
+  .intro {
+    font-size: 1em;
+    color: #475569;
+    margin: 0 auto;
+    max-width: 700px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+  }
+  .item {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--grijs);
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s;
+  }
+  .item:focus-within {
+    border-color: var(--blauw);
+    background: #ffffff;
+  }
+  .duits {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #0f172a;
+    font-size: 1.05em;
+    line-height: 1.8;
+  }
+  .duits .hint {
+    font-weight: normal;
+    font-size: 0.9em;
+    color: #475569;
+    margin-left: 5px;
+  }
+  .duits input {
+    margin: 0 4px;
+  }
+  input[type=text] {
+    width: 130px;
+    padding: 6px 10px;
+    font-size: 1em;
+    font-family: inherit;
+    border: 1.5px solid var(--rand);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--tekst);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+  input[type=text]:focus {
+    outline: none;
+    border-color: var(--blauw);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  }
+  .feedback {
+    margin-top: 10px;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+  }
+  .feedback.goed {
+    display: block;
+    color: var(--groen);
+    background: var(--groen-licht);
+    border: 1px solid #bbf7d0;
+  }
+  .feedback.fout {
+    display: block;
+    color: var(--rood);
+    background: var(--rood-licht);
+    border: 1px solid #fecaca;
+    line-height: 1.5;
+  }
+  .uitleg-titel {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .knoppen {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+  }
+  button {
+    padding: 12px 24px;
+    font-size: 1em;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+  }
+  button:active { transform: translateY(1px); }
+  #controleerBtn {
+    background: var(--blauw);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3);
+    min-width: 200px;
+  }
+  #controleerBtn:hover { background: #172e6e; }
+  #opnieuwBtn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  #opnieuwBtn:hover { background: #cbd5e1; }
+  #resultaat {
+    margin-top: 10px;
+    display: none;
+    margin-bottom: 40px;
+  }
+  .score {
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--blauw-licht);
+    color: var(--blauw);
+    border: 1px solid #bfdbfe;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Naamvallen Oefenen (1e, 3e, 4e)</span></h1>
+  <p class="intro">Vertaal het woord tussen haakjes en zet het in de juiste vorm. Let op het geslacht, de naamval en of er een voorzetsel voor staat. Klik op <strong>Controleer</strong> voor uitgebreide uitleg.</p>
+</header>
+
+<div id="oefening" class="card"></div>
+
+<div id="resultaat"></div>
+
+<div class="knoppen">
+  <button id="controleerBtn">Controleer</button>
+  <button id="opnieuwBtn">Opnieuw beginnen</button>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const zinnenData = [
+  // ===== DEEL 1: ONTLEEDZINNEN ZONDER VOORZETSEL (15 ZINNEN) =====
+  { 
+    zin: "Wann holt <input type='text'> <input type='text'> eigentlich vom Bahnhof ab, wenn wir so viel Gepäck haben?", 
+    hint: "(jullie, zij (mv))",
+    antwoorden: ["er", "euch"], 
+    uitleg: "1) 'er' is mannelijk, 1e naamval (onderwerp). 2) 'euch' is 4e naamval (lijdend voorwerp). Er is geen voorzetsel, dus de 4e naamval door de zin zelf."
+  },
+  { 
+    zin: "Hier ist <input type='text'> Reiseführer, den wir gestern in der Buchhandlung gekauft haben.", 
+    hint: "(jullie)",
+    antwoorden: ["euer"], 
+    uitleg: "'euer' is mannelijk 1e naamval (bezittelijk voornaamwoord voor 'jullie'). Let op: bij 'euer' valt de 'e' weg als er een uitgang achter komt."
+  },
+  { 
+    zin: "Obwohl <input type='text'> <input type='text'> gleich <input type='text'> Zimmer zeigen wollte, hatte er keine Zeit mehr.", 
+    hint: "(hij, u, uw)",
+    antwoorden: ["Er", "Ihnen", "Ihr"], 
+    uitleg: "1) 'Er' is mannelijk 1e naamval (onderwerp). 2) 'Ihnen' is 3e naamval (meewerkend voorwerp, beleefdheidsvorm). 3) 'Ihr' is bezittelijk voornaamwoord voor 'u', onzijdig 4e naamval (Zimmer)."
+  },
+  { 
+    zin: "Warum hat <input type='text'> <input type='text'> eigentlich nicht für den Ausflug angemeldet?", 
+    hint: "(zij (ev), zich)",
+    antwoorden: ["sie", "sich"], 
+    uitleg: "'sie' is vrouwelijk 1e naamval (onderwerp). 'sich' is wederkerend voornaamwoord in de 4e naamval (zich)."
+  },
+  { 
+    zin: "Was ist mit <input type='text'> Karte, hast <input type='text'> <input type='text'> schon wieder im Klassenzimmer liegen lassen?", 
+    hint: "(mijn, jij, zij (ev))",
+    antwoorden: ["meiner", "du", "sie"], 
+    uitleg: "1) 'mit' is een voorzetsel met de 3e naamval. 'mijn' (vrouwelijk) wordt 'meiner'. 2) 'du' is 1e naamval (onderwerp). 3) 'sie' is vrouwelijk 4e naamval (de kaart)."
+  },
+  { 
+    zin: "Warum gibst <input type='text'> <input type='text'> nicht den Schlüssel für <input type='text'> Schließfach, das du gestern bekommen hast?", 
+    hint: "(jij, ik, haar)",
+    antwoorden: ["du", "mir", "ihr"], 
+    uitleg: "1) 'du' is 1e naamval (onderwerp). 2) 'mir' is 3e naamval (meewerkend voorwerp). 3) 'für' is een voorzetsel met de 4e naamval. 'haar' (bezittelijk) is onzijdig: 'ihr'."
+  },
+  { 
+    zin: "Kannst du <input type='text'> heute Abend sehen, wenn du aus der Schule kommst?", 
+    hint: "(ons)",
+    antwoorden: ["uns"], 
+    uitleg: "Er is geen voorzetsel. 'ons' is het lijdend voorwerp en staat dus in de 4e naamval."
+  },
+  { 
+    zin: "Weil <input type='text'> keine Zeit hatte, hat <input type='text'> das Buch nicht gegeben.", 
+    hint: "(hij, mij)",
+    antwoorden: ["er", "mir"], 
+    uitleg: "1) 'er' is 1e naamval (onderwerp). 2) 'mir' is 3e naamval (meewerkend voorwerp). Er is geen voorzetsel."
+  },
+  { 
+    zin: "Ich sehe <input type='text'> jeden Tag auf dem Weg zur Schule.", 
+    hint: "(hem)",
+    antwoorden: ["ihn"], 
+    uitleg: "Er is geen voorzetsel. 'ihn' is mannelijk 4e naamval (lijdend voorwerp)."
+  },
+  { 
+    zin: "Das ist das Haus von <input type='text'>, in dem wir früher gewohnt haben.", 
+    hint: "(wij)",
+    antwoorden: ["uns"], 
+    uitleg: "'von' is een voorzetsel met de 3e naamval. 'wij' wordt 'uns'."
+  },
+  { 
+    zin: "Ich habe <input type='text'> gestern im Supermarkt getroffen, obwohl ihr eigentlich zu Hause sein solltet.", 
+    hint: "(jullie)",
+    antwoorden: ["euch"], 
+    uitleg: "Geen voorzetsel. 'euch' is 4e naamval (lijdend voorwerp)."
+  },
+  { 
+    zin: "Er hat <input type='text'> das Buch gegeben, weil ich es für die Prüfung brauche.", 
+    hint: "(mij)",
+    antwoorden: ["mir"], 
+    uitleg: "Geen voorzetsel. 'mir' is 3e naamval (meewerkend voorwerp)."
+  },
+  { 
+    zin: "Mit <input type='text'> möchte ich nicht mehr sprechen, nachdem das passiert ist.", 
+    hint: "(hij)",
+    antwoorden: ["ihm"], 
+    uitleg: "'mit' is een voorzetsel met de 3e naamval. 'hij' wordt 'ihm'."
+  },
+  { 
+    zin: "Ich liebe <input type='text'> über alles, weil du immer für mich da bist.", 
+    hint: "(jij)",
+    antwoorden: ["dich"], 
+    uitleg: "Geen voorzetsel. 'dich' is 4e naamval (lijdend voorwerp)."
+  },
+  { 
+    zin: "Wir helfen <input type='text'> morgen beim Umzug, wenn wir Zeit haben.", 
+    hint: "(zij (mv))",
+    antwoorden: ["ihnen"], 
+    uitleg: "Geen voorzetsel. 'helfen' is een werkwoord dat de 3e naamval eist. 'ihnen' is meewerkend voorwerp."
+  },
+
+  // ===== DEEL 2: ZINNEN MET VOORZETSELS (15 ZINNEN) =====
+  { 
+    zin: "Er kommt heute Abend mit <input type='text'> ins Kino, weil der Film um acht Uhr anfängt.", 
+    hint: "(zij (mv))",
+    antwoorden: ["ihnen"], 
+    uitleg: "'mit' is een voorzetsel met de 3e naamval. 'zij' (meervoud) wordt 'ihnen'."
+  },
+  { 
+    zin: "Nach <input type='text'> möchte ich mich jetzt nicht mehr unterhalten, weil ich sehr müde bin.", 
+    hint: "(hij)",
+    antwoorden: ["ihm"], 
+    uitleg: "'nach' is een voorzetsel met de 3e naamval. 'hij' wordt 'ihm'."
+  },
+  { 
+    zin: "Wir wohnen während des Urlaubs bei <input type='text'>, weil unser eigenes Haus renoviert wird.", 
+    hint: "(u)",
+    antwoorden: ["Ihnen"], 
+    uitleg: "'bei' is een voorzetsel met de 3e naamval. De beleefdheidsvorm 'u' wordt 'Ihnen'."
+  },
+  { 
+    zin: "Seit <input type='text'> in Deutschland wohnt, spricht er schon viel besser Deutsch.", 
+    hint: "(hij)",
+    antwoorden: ["er"], 
+    uitleg: "Let op: hier is geen voorzetsel aan de orde voor het voornaamwoord. 'hij' is het onderwerp van de bijzin en staat in de 1e naamval."
+  },
+  { 
+    zin: "Ich gehe heute Nachmittag zu <input type='text'> nach Hause, weil wir noch Hausaufgaben machen müssen.", 
+    hint: "(zij (ev))",
+    antwoorden: ["ihr"], 
+    uitleg: "'zu' is een voorzetsel met de 3e naamval. 'zij' (enkelvoud) wordt 'ihr'."
+  },
+  { 
+    zin: "Aus <input type='text'> wird bestimmt ein guter Fußballspieler, wenn er weiter so viel trainiert.", 
+    hint: "(hij)",
+    antwoorden: ["ihm"], 
+    uitleg: "'aus' is een voorzetsel met de 3e naamval. 'hij' wordt 'ihm'."
+  },
+  { 
+    zin: "Ohne <input type='text'> fahre ich am Wochenende nicht in den Urlaub, das habe ich ihm schon gesagt.", 
+    hint: "(hij)",
+    antwoorden: ["ihn"], 
+    uitleg: "'ohne' is een voorzetsel met de 4e naamval. 'hij' wordt 'ihn'."
+  },
+  { 
+    zin: "Er spielt morgen im Park gegen <input type='text'>, obwohl es stark regnen soll.", 
+    hint: "(ik)",
+    antwoorden: ["mich"], 
+    uitleg: "'gegen' is een voorzetsel met de 4e naamval. 'ik' wordt 'mich'."
+  },
+  { 
+    zin: "Durch <input type='text'> haben wir das Rätsel endlich gelöst, weil er so schlau ist.", 
+    hint: "(hij)",
+    antwoorden: ["ihn"], 
+    uitleg: "'durch' is een voorzetsel met de 4e naamval. 'hij' wordt 'ihn'."
+  },
+  { 
+    zin: "Das Geschenk ist für <input type='text'>, weil Sie sich so gut um alles gekümmert haben.", 
+    hint: "(u)",
+    antwoorden: ["Sie"], 
+    uitleg: "'für' is een voorzetsel met de 4e naamval. De beleefdheidsvorm 'u' wordt 'Sie'."
+  },
+  { 
+    zin: "Wir laufen heute Morgen um <input type='text'> herum, weil der Park so schön ist.", 
+    hint: "(wij)",
+    antwoorden: ["uns"], 
+    uitleg: "'um' is een voorzetsel met de 4e naamval. 'wij' wordt 'uns'."
+  },
+  { 
+    zin: "Bis <input type='text'> heute Abend sind wir noch in der Schule, danach gehen wir nach Hause.", 
+    hint: "(jij)",
+    antwoorden: ["dich"], 
+    uitleg: "'bis' is een voorzetsel met de 4e naamval. 'jij' wordt 'dich'."
+  },
+  { 
+    zin: "Ich lege das Buch auf <input type='text'> Tisch, weil es dort besser zu sehen ist.", 
+    hint: "(u)",
+    antwoorden: ["Ihren"], 
+    uitleg: "'auf' is een wisselvoorzetsel. Het werkwoord 'legen' geeft een beweging/richting aan (waar naartoe?), dus de 4e naamval. 'u' is mannelijk: 'Ihren'."
+  },
+  { 
+    zin: "Das Buch liegt auf <input type='text'> Tisch, wo es gestern jemand hingelegt hat.", 
+    hint: "(mijn)",
+    antwoorden: ["meinem"], 
+    uitleg: "'auf' is een wisselvoorzetsel. Het werkwoord 'liegen' geeft een vaste positie aan (waar?), dus de 3e naamval. 'mijn' (mannelijk) wordt 'meinem'."
+  },
+  { 
+    zin: "Wir gehen heute in <input type='text'> Stadt, um ein Geschenk zu kaufen.", 
+    hint: "(de)",
+    antwoorden: ["die"], 
+    uitleg: "'in' is een wisselvoorzetsel. 'gehen in' geeft een richting aan (waar naartoe?), dus de 4e naamval. 'de' (vrouwelijk) blijft 'die'."
+  }
+];
+
+/* ================= LOGICA ================= */
+let huidigeItems = [];
+let invoerVelden = [];
+
+function renderOefening() {
+  const container = document.getElementById("oefening");
+  container.innerHTML = "";
+  invoerVelden = [];
+
+  // Schud de volgorde voor variatie
+  const geschud = [...zinnenData].sort(() => 0.5 - Math.random());
+  huidigeItems = geschud.slice(0, 30); 
+
+  huidigeItems.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    
+    let nieuweZin = item.zin;
+    const inputRegex = /<input type='text'>/g;
+    let teller = 0;
+    
+    nieuweZin = nieuweZin.replace(inputRegex, () => {
+      const uniekeId = 'input_' + index + '_' + teller;
+      invoerVelden.push({ id: uniekeId, index: index, veldNr: teller });
+      teller++;
+      return `<input type='text' id='${uniekeId}'>`;
+    });
+
+    div.innerHTML = `
+      <span class="duits">${index + 1}. ${nieuweZin} <span class="hint">${item.hint}</span></span>
+      <div class="feedback" id="fb_${index}"></div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById("resultaat").style.display = "none";
+}
+
+function normaliseer(s) {
+  return s.trim().toLowerCase();
+}
+
+function controleer() {
+  let goed = 0;
+  let totaal = huidigeItems.length;
+  let totaalVelden = 0;
+  let goedVelden = 0;
+
+  huidigeItems.forEach((item, index) => {
+    const fb = document.getElementById(`fb_${index}`);
+    let alleVeldenGoed = true;
+    let foutmeldingen = [];
+
+    const inputsVoorDezeZin = invoerVelden.filter(v => v.index === index);
+
+    inputsVoorDezeZin.forEach((veld, i) => {
+      totaalVelden++;
+      const inputElement = document.getElementById(veld.id);
+      const ingevuld = inputElement.value;
+      const juist = item.antwoorden[i];
+
+      if (normaliseer(ingevuld) === normaliseer(juist)) {
+        goedVelden++;
+        inputElement.style.borderColor = "#15803d";
+        inputElement.style.backgroundColor = "#dcfce7";
+      } else {
+        alleVeldenGoed = false;
+        inputElement.style.borderColor = "#b91c1c";
+        inputElement.style.backgroundColor = "#fee2e2";
+        foutmeldingen.push(`Vak ${i+1}: Je vulde '<strong>${ingevuld}</strong>' in, maar het moet '<strong>${juist}</strong>' zijn.`);
+      }
+    });
+
+    if (alleVeldenGoed) {
+      goed++;
+      fb.className = "feedback goed";
+      fb.innerHTML = "✔ Helemaal goed!";
+    } else {
+      fb.className = "feedback fout";
+      let uitlegHtml = `<span class="uitleg-titel">✘ Fout</span>`;
+      uitlegHtml += `<ul style="margin: 5px 0 5px 20px; padding: 0;">`;
+      foutmeldingen.forEach(msg => {
+        uitlegHtml += `<li>${msg}</li>`;
+      });
+      uitlegHtml += `</ul>`;
+      uitlegHtml += `<strong>Uitleg:</strong> ${item.uitleg}`;
+      fb.innerHTML = uitlegHtml;
+    }
+  });
+
+  // Weergeven van de score (geen cijfer)
+  const resultaat = document.getElementById("resultaat");
+  resultaat.style.display = "block";
+  resultaat.innerHTML = `<div class="score">Je hebt ${goed} van de ${totaal} zinnen helemaal goed!<br><span style="font-size:0.85em; font-weight:normal; color:#475569;">(${goedVelden} van de ${totaalVelden} losse woorden correct ingevuld)</span></div>`;
+}
+
+function startOpnieuw() {
+  renderOefening();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById("controleerBtn").addEventListener("click", controleer);
+document.getElementById("opnieuwBtn").addEventListener("click", startOpnieuw);
+
+// Start direct bij het laden
+renderOefening();
+</script>
+
+</body>
+</html>

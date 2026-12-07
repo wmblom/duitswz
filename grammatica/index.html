@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammatica - Duits Oefenen</title>
+<style>
+  :root {
+    --blauw: #1e3a8a;
+    --blauw-licht: #dbeafe;
+    --grijs: #f8fafc;
+    --rand: #cbd5e1;
+    --tekst: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 300px);
+    color: var(--tekst);
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--blauw);
+    margin: 0 0 12px;
+  }
+  h1 span {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 4px solid var(--blauw);
+  }
+  .intro {
+    font-size: 1.1em;
+    color: #475569;
+    margin: 0 auto;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-decoration: none;
+    color: var(--tekst);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .menu-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.12);
+    border-color: var(--blauw);
+  }
+  .icon {
+    font-size: 2em;
+    margin-right: 20px;
+    background: var(--blauw-licht);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .content {
+    flex: 1;
+  }
+  .content h2 {
+    margin: 0 0 4px;
+    font-size: 1.2em;
+    color: var(--blauw);
+    font-weight: 600;
+  }
+  .content p {
+    margin: 0;
+    font-size: 0.95em;
+    color: #64748b;
+  }
+  .badge {
+    font-size: 0.8em;
+    background: var(--grijs);
+    border: 1px solid var(--rand);
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+  @media (max-width: 500px) {
+    .menu-item { flex-direction: column; text-align: center; gap: 12px; }
+    .icon { margin-right: 0; }
+    .badge { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Grammatica</span></h1>
+  <p class="intro">Kies een onderwerp om mee te oefenen.</p>
+</header>
+
+<div class="menu">
+  
+  <!-- Bestand 1: Naamvallen -->
+  <a href="naamvallenoefenenv4.html" class="menu-item">
+    <div class="icon">🔤</div>
+    <div class="content">
+      <h2>Naamvallen Oefenen (1e, 3e, 4e)</h2>
+      <p>Oefen met de juiste naamvallen, voorzetsels en bezittelijke voornaamwoorden.</p>
+    </div>
+    <div class="badge">15 zinnen</div>
+  </a>
+
+  <!-- Bestand 2: Modale werkwoorden - Tegenwoordige tijd -->
+  <a href="modalewerkwoordentegenwoordigetijd.html" class="menu-item">
+    <div class="icon">📝</div>
+    <div class="content">
+      <h2>Modale werkwoorden (Tegenwoordige tijd)</h2>
+      <p>Oefen met können, müssen, sollen, wollen, wissen, möchten, mögen en dürfen.</p>
+    </div>
+    <div class="badge">30 zinnen</div>
+  </a>
+
+  <!-- Bestand 3: Modale werkwoorden - Verleden tijd -->
+  <a href="modalewerkwoordenverledentijd.html" class="menu-item">
+    <div class="icon">⏳</div>
+    <div class="content">
+      <h2>Modale werkwoorden (Verleden tijd)</h2>
+      <p>Oefen met de Präteritum-vormen, zoals konnte, musste, wusste en mochte.</p>
+    </div>
+    <div class="badge">30 zinnen</div>
+  </a>
+
+</div>
+
+</body>
+</html>

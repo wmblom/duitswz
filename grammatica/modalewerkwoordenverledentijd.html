@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modale werkwoorden verleden tijd - Duits</title>
+<style>
+  :root {
+    --blauw: #1e3a8a;
+    --blauw-licht: #dbeafe;
+    --groen: #15803d;
+    --groen-licht: #dcfce7;
+    --rood: #b91c1c;
+    --rood-licht: #fee2e2;
+    --grijs: #f8fafc;
+    --rand: #cbd5e1;
+    --tekst: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 300px);
+    color: var(--tekst);
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--blauw);
+    margin: 0 0 8px;
+  }
+  h1 span {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--blauw);
+  }
+  .intro {
+    font-size: 1em;
+    color: #475569;
+    margin: 0 auto;
+    max-width: 700px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+  }
+  .item {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--grijs);
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s;
+  }
+  .item:focus-within {
+    border-color: var(--blauw);
+    background: #ffffff;
+  }
+  .duits {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #0f172a;
+    font-size: 1.05em;
+    line-height: 1.8;
+  }
+  .duits .hint {
+    font-weight: normal;
+    font-size: 0.9em;
+    color: #475569;
+    margin-left: 5px;
+  }
+  .duits input {
+    margin: 0 4px;
+  }
+  input[type=text] {
+    width: 130px;
+    padding: 6px 10px;
+    font-size: 1em;
+    font-family: inherit;
+    border: 1.5px solid var(--rand);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--tekst);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+  input[type=text]:focus {
+    outline: none;
+    border-color: var(--blauw);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  }
+  .feedback {
+    margin-top: 10px;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+  }
+  .feedback.goed {
+    display: block;
+    color: var(--groen);
+    background: var(--groen-licht);
+    border: 1px solid #bbf7d0;
+  }
+  .feedback.fout {
+    display: block;
+    color: var(--rood);
+    background: var(--rood-licht);
+    border: 1px solid #fecaca;
+    line-height: 1.5;
+  }
+  .uitleg-titel {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .knoppen {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+  }
+  button {
+    padding: 12px 24px;
+    font-size: 1em;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+  }
+  button:active { transform: translateY(1px); }
+  #controleerBtn {
+    background: var(--blauw);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3);
+    min-width: 200px;
+  }
+  #controleerBtn:hover { background: #172e6e; }
+  #opnieuwBtn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  #opnieuwBtn:hover { background: #cbd5e1; }
+  #resultaat {
+    margin-top: 10px;
+    display: none;
+    margin-bottom: 40px;
+  }
+  .score {
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--blauw-licht);
+    color: var(--blauw);
+    border: 1px solid #bfdbfe;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Modale werkwoorden (verleden tijd / Präteritum)</span></h1>
+  <p class="intro">Vul de juiste vorm van het modale werkwoord in de <strong>verleden tijd</strong> in. Let op de persoon en het getal. Klik op <strong>Controleer</strong> voor uitleg.</p>
+</header>
+
+<div id="oefening" class="card"></div>
+
+<div id="resultaat"></div>
+
+<div class="knoppen">
+  <button id="controleerBtn">Controleer</button>
+  <button id="opnieuwBtn">Opnieuw beginnen</button>
+</div>
+
+<script>
+/* ================= DATA: 30 ZINNEN MET MODALE WERKWOORDEN IN DE VERLEDEN TIJD ================= */
+const zinnenData = [
+  // ===== können (konnte) =====
+  { 
+    zin: "Ich <input type='text'> gestern nicht kommen, weil ich krank war.", 
+    hint: "(kunnen, ik, verleden tijd)",
+    antwoorden: ["konnte"], 
+    uitleg: "'können' in de verleden tijd bij 'ich' is 'konnte' (stam 'konnt-' + uitgang -e)."
+  },
+  { 
+    zin: "Der kleine Junge <input type='text'> schon mit vier Jahren sehr gut lesen.", 
+    hint: "(kunnen, de kleine jongen, verleden tijd)",
+    antwoorden: ["konnte"], 
+    uitleg: "'können' in de verleden tijd bij 'der kleine Junge' (3e persoon enkelvoud) is 'konnte' (uitgang -e)."
+  },
+  { 
+    zin: "Die Schüler <input type='text'> damals früher nach Hause gehen.", 
+    hint: "(kunnen, de leerlingen, verleden tijd)",
+    antwoorden: ["konnten"], 
+    uitleg: "'können' in de verleden tijd bij 'die Schüler' (meervoud) is 'konnten' (stam 'konnt-' + uitgang -en)."
+  },
+  { 
+    zin: "<input type='text'> du mir damals eigentlich helfen?", 
+    hint: "(kunnen, jij, verleden tijd)",
+    antwoorden: ["Konntest"], 
+    uitleg: "'können' in de verleden tijd bij 'du' is 'konntest' (stam 'konnt-' + uitgang -est)."
+  },
+  { 
+    zin: "Ihr <input type='text'> doch sicher früher besser schwimmen, oder?", 
+    hint: "(kunnen, jullie, verleden tijd)",
+    antwoorden: ["konntet"], 
+    uitleg: "'können' in de verleden tijd bij 'ihr' is 'konntet' (stam 'konnt-' + uitgang -et)."
+  },
+
+  // ===== müssen (musste) =====
+  { 
+    zin: "Ich <input type='text'> gestern leider früher gehen, sonst hätte ich den Bus verpasst.", 
+    hint: "(moeten, ik, verleden tijd)",
+    antwoorden: ["musste"], 
+    uitleg: "'müssen' in de verleden tijd bij 'ich' is 'musste' (stam 'musst-' + uitgang -e)."
+  },
+  { 
+    zin: "Der Mann <input type='text'> jeden Tag zur Arbeit fahren.", 
+    hint: "(moeten, de man, verleden tijd)",
+    antwoorden: ["musste"], 
+    uitleg: "'müssen' in de verleden tijd bij 'der Mann' (3e persoon enkelvoud) is 'musste' (uitgang -e)."
+  },
+  { 
+    zin: "Die Kinder <input type='text'> ihre Hausaufgaben machen, bevor sie spielen durften.", 
+    hint: "(moeten, de kinderen, verleden tijd)",
+    antwoorden: ["mussten"], 
+    uitleg: "'müssen' in de verleden tijd bij 'die Kinder' (meervoud) is 'mussten' (stam 'musst-' + uitgang -en)."
+  },
+  { 
+    zin: "Du <input type='text'> deine Hausaufgaben machen, bevor du spielen durftest.", 
+    hint: "(moeten, jij, verleden tijd)",
+    antwoorden: ["musstest"], 
+    uitleg: "'müssen' in de verleden tijd bij 'du' is 'musstest' (stam 'musst-' + uitgang -est)."
+  },
+  { 
+    zin: "Ihr <input type='text'> euch beeilen, sonst hättet ihr den Zug verpasst.", 
+    hint: "(moeten, jullie, verleden tijd)",
+    antwoorden: ["musstet"], 
+    uitleg: "'müssen' in de verleden tijd bij 'ihr' is 'musstet' (stam 'musst-' + uitgang -et)."
+  },
+
+  // ===== sollen (sollte) =====
+  { 
+    zin: "Ich <input type='text'> das Buch zurückbringen, hatte der Lehrer gesagt.", 
+    hint: "(moeten (zullen), ik, verleden tijd)",
+    antwoorden: ["sollte"], 
+    uitleg: "'sollen' in de verleden tijd bij 'ich' is 'sollte' (stam 'sollt-' + uitgang -e)."
+  },
+  { 
+    zin: "Die Frau <input type='text'> die Tabletten dreimal täglich nehmen.", 
+    hint: "(moeten (zullen), de vrouw, verleden tijd)",
+    antwoorden: ["sollte"], 
+    uitleg: "'sollen' in de verleden tijd bij 'die Frau' (3e persoon enkelvoud) is 'sollte' (uitgang -e)."
+  },
+  { 
+    zin: "Die Studenten <input type='text'> sich besser vorbereiten.", 
+    hint: "(moeten (zullen), de studenten, verleden tijd)",
+    antwoorden: ["sollten"], 
+    uitleg: "'sollen' in de verleden tijd bij 'die Studenten' (meervoud) is 'sollten' (stam 'sollt-' + uitgang -en)."
+  },
+  { 
+    zin: "Du <input type='text'> nicht so viel fernsehen, hatten die Eltern gesagt.", 
+    hint: "(moeten (zullen), jij, verleden tijd)",
+    antwoorden: ["solltest"], 
+    uitleg: "'sollen' in de verleden tijd bij 'du' is 'solltest' (stam 'sollt-' + uitgang -est)."
+  },
+  { 
+    zin: "Ihr <input type='text'> eure Eltern anrufen, hatte die Lehrerin gesagt.", 
+    hint: "(moeten (zullen), jullie, verleden tijd)",
+    antwoorden: ["solltet"], 
+    uitleg: "'sollen' in de verleden tijd bij 'ihr' is 'solltet' (stam 'sollt-' + uitgang -et)."
+  },
+
+  // ===== wollen (wollte) =====
+  { 
+    zin: "Ich <input type='text'> gestern ins Schwimmbad gehen, aber es war geschlossen.", 
+    hint: "(willen, ik, verleden tijd)",
+    antwoorden: ["wollte"], 
+    uitleg: "'wollen' in de verleden tijd bij 'ich' is 'wollte' (stam 'wollt-' + uitgang -e)."
+  },
+  { 
+    zin: "Der kleine Hund <input type='text'> unbedingt mit nach draußen.", 
+    hint: "(willen, de kleine hond, verleden tijd)",
+    antwoorden: ["wollte"], 
+    uitleg: "'wollen' in de verleden tijd bij 'der kleine Hund' (3e persoon enkelvoud) is 'wollte' (uitgang -e)."
+  },
+  { 
+    zin: "Die Kinder <input type='text'> am Wochenende ins Kino gehen.", 
+    hint: "(willen, de kinderen, verleden tijd)",
+    antwoorden: ["wollten"], 
+    uitleg: "'wollen' in de verleden tijd bij 'die Kinder' (meervoud) is 'wollten' (stam 'wollt-' + uitgang -en)."
+  },
+  { 
+    zin: "Du <input type='text'> doch sicher mitkommen, oder?", 
+    hint: "(willen, jij, verleden tijd)",
+    antwoorden: ["wolltest"], 
+    uitleg: "'wollen' in de verleden tijd bij 'du' is 'wolltest' (stam 'wollt-' + uitgang -est)."
+  },
+  { 
+    zin: "Ihr <input type='text'> doch bestimmt auch mitkommen, oder?", 
+    hint: "(willen, jullie, verleden tijd)",
+    antwoorden: ["wolltet"], 
+    uitleg: "'wollen' in de verleden tijd bij 'ihr' is 'wolltet' (stam 'wollt-' + uitgang -et)."
+  },
+
+  // ===== wissen (wusste) =====
+  { 
+    zin: "Ich <input type='text'> nicht, ob er am Montag kommen würde.", 
+    hint: "(weten, ik, verleden tijd)",
+    antwoorden: ["wusste"], 
+    uitleg: "'wissen' in de verleden tijd bij 'ich' is 'wusste' (stam 'wusst-' + uitgang -e)."
+  },
+  { 
+    zin: "Der Lehrer <input type='text'> die Antwort auf die Frage nicht.", 
+    hint: "(weten, de leraar, verleden tijd)",
+    antwoorden: ["wusste"], 
+    uitleg: "'wissen' in de verleden tijd bij 'der Lehrer' (3e persoon enkelvoud) is 'wusste' (uitgang -e)."
+  },
+  { 
+    zin: "Die Eltern <input type='text'> nicht, wann der Film anfing.", 
+    hint: "(weten, de ouders, verleden tijd)",
+    antwoorden: ["wussten"], 
+    uitleg: "'wissen' in de verleden tijd bij 'die Eltern' (meervoud) is 'wussten' (stam 'wusst-' + uitgang -en)."
+  },
+  { 
+    zin: "<input type='text'> du, wo der Bahnhof war?", 
+    hint: "(weten, jij, verleden tijd)",
+    antwoorden: ["Wusstest"], 
+    uitleg: "'wissen' in de verleden tijd bij 'du' is 'wusstest' (stam 'wusst-' + uitgang -est)."
+  },
+  { 
+    zin: "Ihr <input type='text'> doch, dass am Montag keine Schule war, oder?", 
+    hint: "(weten, jullie, verleden tijd)",
+    antwoorden: ["wusstet"], 
+    uitleg: "'wissen' in de verleden tijd bij 'ihr' is 'wusstet' (stam 'wusst-' + uitgang -et)."
+  },
+
+  // ===== mögen / möchten (mochte) =====
+  { 
+    zin: "Ich <input type='text'> früher keinen Kaffee, ich trank lieber Tee.", 
+    hint: "(lusten/houden van, ik, verleden tijd)",
+    antwoorden: ["mochte"], 
+    uitleg: "'mögen' (en 'möchten') in de verleden tijd bij 'ich' is 'mochte' (stam 'mocht-' + uitgang -e)."
+  },
+  { 
+    zin: "Der kleine Junge <input type='text'> keine Spinne, er hatte Angst davor.", 
+    hint: "(lusten/houden van, de kleine jongen, verleden tijd)",
+    antwoorden: ["mochte"], 
+    uitleg: "'mögen' in de verleden tijd bij 'der kleine Junge' (3e persoon enkelvoud) is 'mochte' (uitgang -e)."
+  },
+  { 
+    zin: "Die Kinder <input type='text'> diese Musik sehr.", 
+    hint: "(lusten/houden van, de kinderen, verleden tijd)",
+    antwoorden: ["mochten"], 
+    uitleg: "'mögen' in de verleden tijd bij 'die Kinder' (meervoud) is 'mochten' (stam 'mocht-' + uitgang -en)."
+  },
+
+  // ===== dürfen (durfte) =====
+  { 
+    zin: "Ich <input type='text'> als Kind nicht alleine fernsehen.", 
+    hint: "(mogen/toestemming hebben, ik, verleden tijd)",
+    antwoorden: ["durfte"], 
+    uitleg: "'dürfen' in de verleden tijd bij 'ich' is 'durfte' (stam 'durft-' + uitgang -e)."
+  },
+  { 
+    zin: "Die Schüler <input type='text'> nach der Prüfung früher nach Hause gehen.", 
+    hint: "(mogen/toestemming hebben, de leerlingen, verleden tijd)",
+    antwoorden: ["durften"], 
+    uitleg: "'dürfen' in de verleden tijd bij 'die Schüler' (meervoud) is 'durften' (stam 'durft-' + uitgang -en)."
+  }
+];
+
+/* ================= LOGICA ================= */
+let huidigeItems = [];
+let invoerVelden = [];
+
+function renderOefening() {
+  const container = document.getElementById("oefening");
+  container.innerHTML = "";
+  invoerVelden = [];
+
+  // Schud de volgorde voor variatie
+  const geschud = [...zinnenData].sort(() => 0.5 - Math.random());
+  huidigeItems = geschud.slice(0, 30); 
+
+  huidigeItems.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    
+    let nieuweZin = item.zin;
+    const inputRegex = /<input type='text'>/g;
+    let teller = 0;
+    
+    nieuweZin = nieuweZin.replace(inputRegex, () => {
+      const uniekeId = 'input_' + index + '_' + teller;
+      invoerVelden.push({ id: uniekeId, index: index, veldNr: teller });
+      teller++;
+      return `<input type='text' id='${uniekeId}'>`;
+    });
+
+    div.innerHTML = `
+      <span class="duits">${index + 1}. ${nieuweZin} <span class="hint">${item.hint}</span></span>
+      <div class="feedback" id="fb_${index}"></div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById("resultaat").style.display = "none";
+}
+
+function normaliseer(s) {
+  return s.trim().toLowerCase();
+}
+
+function controleer() {
+  let goed = 0;
+  let totaal = huidigeItems.length;
+  let totaalVelden = 0;
+  let goedVelden = 0;
+
+  huidigeItems.forEach((item, index) => {
+    const fb = document.getElementById(`fb_${index}`);
+    let alleVeldenGoed = true;
+    let foutmeldingen = [];
+
+    const inputsVoorDezeZin = invoerVelden.filter(v => v.index === index);
+
+    inputsVoorDezeZin.forEach((veld, i) => {
+      totaalVelden++;
+      const inputElement = document.getElementById(veld.id);
+      const ingevuld = inputElement.value;
+      const juist = item.antwoorden[i];
+
+      if (normaliseer(ingevuld) === normaliseer(juist)) {
+        goedVelden++;
+        inputElement.style.borderColor = "#15803d";
+        inputElement.style.backgroundColor = "#dcfce7";
+      } else {
+        alleVeldenGoed = false;
+        inputElement.style.borderColor = "#b91c1c";
+        inputElement.style.backgroundColor = "#fee2e2";
+        foutmeldingen.push(`Vak ${i+1}: Je vulde '<strong>${ingevuld}</strong>' in, maar het moet '<strong>${juist}</strong>' zijn.`);
+      }
+    });
+
+    if (alleVeldenGoed) {
+      goed++;
+      fb.className = "feedback goed";
+      fb.innerHTML = "✔ Helemaal goed!";
+    } else {
+      fb.className = "feedback fout";
+      let uitlegHtml = `<span class="uitleg-titel">✘ Fout</span>`;
+      uitlegHtml += `<ul style="margin: 5px 0 5px 20px; padding: 0;">`;
+      foutmeldingen.forEach(msg => {
+        uitlegHtml += `<li>${msg}</li>`;
+      });
+      uitlegHtml += `</ul>`;
+      uitlegHtml += `<strong>Uitleg:</strong> ${item.uitleg}`;
+      fb.innerHTML = uitlegHtml;
+    }
+  });
+
+  const resultaat = document.getElementById("resultaat");
+  resultaat.style.display = "block";
+  resultaat.innerHTML = `<div class="score">Je hebt ${goed} van de ${totaal} zinnen helemaal goed!<br><span style="font-size:0.85em; font-weight:normal; color:#475569;">(${goedVelden} van de ${totaalVelden} losse vormen correct ingevuld)</span></div>`;
+}
+
+function startOpnieuw() {
+  renderOefening();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById("controleerBtn").addEventListener("click", controleer);
+document.getElementById("opnieuwBtn").addEventListener("click", startOpnieuw);
+
+// Start direct bij het laden
+renderOefening();
+</script>
+
+</body>
+</html>
