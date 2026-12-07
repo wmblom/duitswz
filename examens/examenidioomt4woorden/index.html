@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Examenidioom Duits Vmbo-t 4 - Woorden</title>
+<style>
+  :root {
+    --blauw: #1e3a8a;
+    --blauw-licht: #dbeafe;
+    --groen: #15803d;
+    --groen-licht: #dcfce7;
+    --rood: #b91c1c;
+    --rood-licht: #fee2e2;
+    --grijs: #f8fafc;
+    --rand: #cbd5e1;
+    --tekst: #1e293b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 300px);
+    color: var(--tekst);
+    line-height: 1.5;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 1.7em;
+    font-weight: 700;
+    color: var(--blauw);
+    margin: 0 0 8px;
+    letter-spacing: -0.3px;
+  }
+  h1 span {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--blauw);
+  }
+  .intro {
+    font-size: 0.95em;
+    color: #475569;
+    margin: 0 auto;
+    max-width: 560px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+  }
+  .item {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--grijs);
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s;
+  }
+  .item:focus-within {
+    border-color: var(--blauw);
+    background: #ffffff;
+  }
+  .duits {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #0f172a;
+    font-size: 1.02em;
+  }
+  .duits b {
+    color: var(--blauw);
+    font-weight: 700;
+    background: var(--blauw-licht);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  input[type=text] {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 1em;
+    font-family: inherit;
+    border: 1.5px solid var(--rand);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--tekst);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type=text]:focus {
+    outline: none;
+    border-color: var(--blauw);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  }
+  .feedback {
+    margin-top: 7px;
+    font-size: 0.92em;
+    font-weight: 500;
+  }
+  .feedback.goed {
+    color: var(--groen);
+    background: var(--groen-licht);
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .feedback.fout {
+    color: var(--rood);
+    background: var(--rood-licht);
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .knoppen {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  button {
+    padding: 11px 22px;
+    font-size: 1em;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+  }
+  button:active { transform: translateY(1px); }
+  #controleerBtn {
+    background: var(--blauw);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3);
+  }
+  #controleerBtn:hover { background: #172e6e; }
+  #opnieuwBtn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  #opnieuwBtn:hover { background: #cbd5e1; }
+  #resultaat {
+    margin-top: 6px;
+  }
+  .score {
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--blauw-licht);
+    color: var(--blauw);
+    border: 1px solid #bfdbfe;
+  }
+  .score .cijfer {
+    font-size: 1.3em;
+    color: var(--blauw);
+  }
+  .score.negatief {
+    background: var(--rood-licht);
+    color: var(--rood);
+    border-color: #fecaca;
+  }
+  .score.voldoende {
+    background: var(--groen-licht);
+    color: var(--groen);
+    border-color: #bbf7d0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Examenidioom Duits Vmbo-t 4 – Woorden</span></h1>
+  <p class="intro">Vul bij elk dikgedrukt Duits woord het Nederlandse woord in. Je krijgt 12 woorden. 60% goed = 5,5. Per fout gaat er 1 punt van het cijfer af.</p>
+</header>
+
+<div id="oefening" class="card"></div>
+
+<div class="knoppen">
+  <button id="controleerBtn">Controleer</button>
+  <button id="opnieuwBtn">Opnieuw</button>
+</div>
+
+<div id="resultaat"></div>
+
+<script>
+/* ================= DATA ================= */
+const woordenData = [
+  {duits: "Obwohl er wenig Zeit hat, <b>hilft</b> er seinen Freunden.", antwoord: "helpt"},
+  {duits: "Es regnet stark. <b>Trotzdem</b> gehen die Kinder nach draußen.", antwoord: "toch"},
+  {duits: "Sie hat viel gelernt. <b>Deshalb</b> hat sie die Prüfung bestanden.", antwoord: "daarom"},
+  {duits: "Er war krank und <b>deswegen</b> konnte er nicht zur Schule gehen.", antwoord: "daarom"},
+  {duits: "<b>Während</b> seine Schwester arbeitet, macht er seine Hausaufgaben.", antwoord: "terwijl"},
+  {duits: "<b>Außerdem</b> bietet die Schule kostenlose Sportkurse an.", antwoord: "bovendien"},
+  {duits: "Das Hotel ist teuer, <b>allerdings</b> liegt es direkt am Meer.", antwoord: "echter"},
+  {duits: "Viele Jugendliche benutzen soziale Medien, <b>jedoch</b> nicht alle gleich oft.", antwoord: "maar"},
+  {duits: "<b>Zuerst</b> besucht sie ihre Großeltern, danach fährt sie nach Hause.", antwoord: "eerst"},
+  {duits: "<b>Danach</b> erzählt er seinen Eltern von seinem Erlebnis.", antwoord: "daarna"},
+  {duits: "<b>Anschließend</b> gehen alle gemeinsam essen.", antwoord: "vervolgens"},
+  {duits: "<b>Schließlich</b> findet sie eine passende Ausbildung.", antwoord: "uiteindelijk"},
+  {duits: "<b>Inzwischen</b> hat sich die Situation deutlich verbessert.", antwoord: "inmiddels"},
+  {duits: "<b>Früher</b> spielten Kinder häufiger draußen.", antwoord: "vroeger"},
+  {duits: "<b>Mittlerweile</b> benutzen viele Schüler ein Tablet im Unterricht.", antwoord: "tegenwoordig"},
+  {duits: "<b>Sobald</b> der Unterricht endet, fährt er nach Hause.", antwoord: "zodra"},
+  {duits: "<b>Bevor</b> sie eine Entscheidung trifft, spricht sie mit ihren Eltern.", antwoord: "voordat"},
+  {duits: "<b>Nachdem</b> er die Schule beendet hatte, begann er eine Ausbildung.", antwoord: "nadat"},
+  {duits: "Sie bleibt zu Hause, <b>weil</b> sie sich nicht gut fühlt.", antwoord: "omdat"},
+  {duits: "Er möchte nicht Fußball spielen, <b>sondern</b> lieber schwimmen gehen.", antwoord: "maar"},
+  {duits: "Im Internet kann man viel über andere Länder <b>erfahren</b>.", antwoord: "te weten komen"},
+  {duits: "Die Jugendliche <b>erzählt</b> von ihren Ferien in Österreich.", antwoord: "vertelt"},
+  {duits: "Die Zeitung <b>berichtet</b> über ein neues Schulprojekt.", antwoord: "bericht"},
+  {duits: "Was <b>bedeutet</b> dieses Wort auf Niederländisch?", antwoord: "betekent"},
+  {duits: "Der Junge <b>behauptet</b>, dass er nichts davon wusste.", antwoord: "beweert"},
+  {duits: "Viele Menschen möchten Plastik und Müll <b>vermeiden</b>.", antwoord: "vermijden"},
+  {duits: "Jeder muss selbst <b>entscheiden</b>, welchen Beruf er wählen möchte.", antwoord: "beslissen"},
+  {duits: "Das neue Programm soll Jugendlichen eine bessere Zukunft <b>ermöglichen</b>.", antwoord: "mogelijk maken"},
+  {duits: "Viele Schüler <b>nehmen</b> an einem internationalen Austausch <b>teil</b>.", antwoord: "nemen deel"},
+  {duits: "Die Eltern <b>unterstützen</b> ihre Kinder bei der Berufswahl.", antwoord: "ondersteunen"},
+  {duits: "Die Schule <b>bietet</b> verschiedene Sportaktivitäten an.", antwoord: "biedt"},
+  {duits: "Mit einem Nebenjob kann man eigenes Geld <b>verdienen</b>.", antwoord: "verdienen"},
+  {duits: "Mit viel Übung kann man seine Ziele <b>erreichen</b>.", antwoord: "bereiken"},
+  {duits: "Die Stadt möchte neue Freizeitangebote <b>entwickeln</b>.", antwoord: "ontwikkelen"},
+  {duits: "Das Internet hat die Kommunikation stark <b>verändert</b>.", antwoord: "veranderd"},
+  {duits: "Regelmäßiger Sport kann die Gesundheit <b>verbessern</b>.", antwoord: "verbeteren"},
+  {duits: "Die Schüler <b>vergleichen</b> ihre Ergebnisse miteinander.", antwoord: "vergelijken"},
+  {duits: "Viele Jugendliche <b>versuchen</b>, weniger Zeit am Handy zu verbringen.", antwoord: "proberen"},
+  {duits: "Erst später <b>erkennt</b> er, wie wichtig seine Entscheidung war.", antwoord: "herkent"},
+  {duits: "Im Urlaub möchte sie neue Orte <b>entdecken</b>.", antwoord: "ontdekken"},
+  {duits: "Gute Regeln können Unfälle <b>verhindern</b>.", antwoord: "voorkomen"},
+  {duits: "Das Fahrrad <b>gehört</b> ihrem Bruder.", antwoord: "is van"},
+  {duits: "Vielen Jugendlichen <b>fehlt</b> die Zeit für Sport.", antwoord: "missen"},
+  {duits: "Nicht jeder kann seine Probleme allein <b>schaffen</b>.", antwoord: "voor elkaar krijgen"},
+  {duits: "Viele Menschen <b>glauben</b>, dass Sport glücklich macht.", antwoord: "geloven"},
+  {duits: "Die Eltern <b>hoffen</b>, dass ihre Tochter gute Noten bekommt.", antwoord: "hopen"},
+  {duits: "Wir <b>erwarten</b>, dass sich das Wetter bald verbessert.", antwoord: "verwachten"},
+  {duits: "Der Lehrer <b>erklärt</b> den Schülern die Aufgabe.", antwoord: "legt uit"},
+  {duits: "Der Text <b>beschreibt</b> das Leben junger Menschen in Deutschland.", antwoord: "beschrijft"},
+  {duits: "Die Teilnehmer dürfen selbst ein Thema <b>auswählen</b>.", antwoord: "uitkiezen"},
+  {duits: "Nach dem Streit wollte sie das Haus <b>verlassen</b>.", antwoord: "verlaten"},
+  {duits: "Er hat seinen Schlüssel zu Hause <b>vergessen</b>.", antwoord: "vergeten"},
+  {duits: "Die deutsche Mannschaft konnte das Spiel <b>gewinnen</b>.", antwoord: "winnen"},
+  {duits: "Leider hat die Mannschaft das wichtige Spiel <b>verloren</b>.", antwoord: "verloren"},
+  {duits: "Das Konzert <b>findet</b> am Samstagabend statt.", antwoord: "vindt plaats"},
+  {duits: "Die Zahl der Besucher <b>steigt</b> jedes Jahr.", antwoord: "stijgt"},
+  {duits: "Wegen der hohen Preise <b>sinkt</b> die Nachfrage.", antwoord: "daalt"},
+  {duits: "Die Aufgabe <b>scheint</b> schwieriger zu sein als erwartet.", antwoord: "lijkt"},
+  {duits: "Mit viel Training kann es dir <b>gelingen</b>, schneller zu laufen.", antwoord: "lukken"},
+  {duits: "Sie muss sich <b>entscheiden</b>, ob sie studieren oder arbeiten möchte.", antwoord: "beslissen"},
+  {duits: "Durch Reisen <b>sammelt</b> man viele neue Erfahrungen.", antwoord: "verzamel je"},
+  {duits: "Die Entscheidung für einen Beruf ist nicht immer <b>einfach</b>.", antwoord: "eenvoudig"},
+  {duits: "Jugendliche haben heute viele <b>Möglichkeiten</b>, ihre Freizeit zu verbringen.", antwoord: "mogelijkheden"},
+  {duits: "Die technische <b>Entwicklung</b> verändert unseren Alltag.", antwoord: "ontwikkeling"},
+  {duits: "Die <b>Veränderung</b> des Klimas ist ein großes Problem.", antwoord: "verandering"},
+  {duits: "In einer schönen <b>Umgebung</b> macht das Lernen mehr Spaß.", antwoord: "omgeving"},
+  {duits: "Eine gute <b>Beziehung</b> zu den Eltern ist für Jugendliche wichtig.", antwoord: "relatie"},
+  {duits: "Die <b>Gesellschaft</b> muss mehr für junge Menschen tun.", antwoord: "maatschappij"},
+  {duits: "Regelmäßiger Sport ist gut für die <b>Gesundheit</b>.", antwoord: "gezondheid"},
+  {duits: "Zu schnelles Fahren ist eine große <b>Gefahr</b>.", antwoord: "gevaar"},
+  {duits: "Ein <b>Vorteil</b> des Internets ist der schnelle Zugang zu Informationen.", antwoord: "voordeel"},
+  {duits: "Ein großer <b>Nachteil</b> sozialer Medien ist die Gefahr von falschen Nachrichten.", antwoord: "nadeel"},
+  {duits: "Zwischen den beiden Schulen gibt es einen großen <b>Unterschied</b>.", antwoord: "verschil"},
+  {duits: "Der <b>Grund</b> für seine Verspätung war ein Problem mit dem Zug.", antwoord: "reden"},
+  {duits: "Die <b>Ursache</b> des Unfalls ist noch nicht bekannt.", antwoord: "oorzaak"},
+  {duits: "Die <b>Folge</b> des schlechten Wetters war eine Verspätung.", antwoord: "gevolg"},
+  {duits: "Jeder darf seine eigene <b>Meinung</b> sagen.", antwoord: "mening"},
+  {duits: "Seine <b>Aussage</b> überraschte die anderen Schüler.", antwoord: "uitspraak"},
+  {duits: "Der <b>Erfolg</b> der Mannschaft machte alle glücklich.", antwoord: "succes"},
+  {duits: "Viele Kinder brauchen <b>Unterstützung</b> beim Lernen.", antwoord: "ondersteuning"},
+  {duits: "Jeder trägt <b>Verantwortung</b> für sein eigenes Verhalten.", antwoord: "verantwoordelijkheid"},
+  {duits: "Nach der Schule beginnt sie eine <b>Ausbildung</b> zur Krankenschwester.", antwoord: "opleiding"},
+  {duits: "Für seine Bewerbung braucht er einen guten <b>Lebenslauf</b>.", antwoord: "cv"},
+  {duits: "Sie möchte später einen Beruf mit viel <b>Kontakt</b> zu Menschen haben.", antwoord: "contact"},
+  {duits: "Viele Jugendliche machen sich <b>Gedanken</b> über ihre Zukunft.", antwoord: "denken na"},
+  {duits: "In der <b>Vergangenheit</b> gab es weniger Autos in dieser Stadt.", antwoord: "verleden"},
+  {duits: "Wir müssen besser auf die <b>Umwelt</b> achten.", antwoord: "milieu"},
+  {duits: "Die <b>Nachricht</b> über das Konzert machte sie glücklich.", antwoord: "bericht"},
+  {duits: "Die <b>Forschung</b> zeigt, dass Bewegung gut für den Körper ist.", antwoord: "onderzoek"},
+  {duits: "Seine sportliche <b>Leistung</b> war besser als erwartet.", antwoord: "prestatie"},
+  {duits: "Eine neue Sprache zu lernen ist eine große <b>Herausforderung</b>.", antwoord: "uitdaging"},
+  {duits: "Das <b>Verhalten</b> der Jugendlichen hat sich verändert.", antwoord: "gedrag"},
+  {duits: "<b>Daher</b> müssen wir eine andere Lösung finden.", antwoord: "daarom"},
+  {duits: "Er hatte wenig Zeit. <b>Dennoch</b> half er seinem Freund.", antwoord: "toch"},
+  {duits: "Viele Jugendliche treiben gern Sport. <b>Hingegen</b> verbringen andere ihre Freizeit lieber am Computer.", antwoord: "daarentegen"},
+  {duits: "<b>Falls</b> du Fragen hast, kannst du deinen Lehrer fragen.", antwoord: "als"},
+  {duits: "Du kannst <b>entweder</b> mit dem Bus oder mit dem Fahrrad fahren.", antwoord: "of"},
+  {duits: "Es gibt einen deutlichen <b>Zusammenhang</b> zwischen Bewegung und Gesundheit.", antwoord: "verband"},
+  {duits: "Der erste <b>Eindruck</b> von der neuen Schule war sehr positiv.", antwoord: "indruk"},
+  {duits: "Sie hatte die <b>Gelegenheit</b>, ein Jahr in Deutschland zu leben.", antwoord: "gelegenheid"},
+
+  /* ===== Vraagwoorden ===== */
+  {duits: "<b>Was</b>?", antwoord: "wat"},
+  {duits: "<b>Wer</b>?", antwoord: "wie"},
+  {duits: "<b>Wo</b>?", antwoord: "waar"},
+  {duits: "<b>Wann</b>?", antwoord: "wanneer"},
+  {duits: "<b>Warum</b>?", antwoord: "waarom"},
+  {duits: "<b>Wie</b>?", antwoord: "hoe"},
+  {duits: "<b>Welche</b>?", antwoord: "welke"},
+  {duits: "<b>Wessen</b>?", antwoord: "van wie"},
+  {duits: "<b>Woher</b>?", antwoord: "waar vandaan"},
+  {duits: "<b>Wohin</b>?", antwoord: "waarheen"}
+];
+
+/* ================= LOGICA ================= */
+const AANTAL = 12;
+let huidigeItems = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function kiesItems() {
+  return shuffle(woordenData).slice(0, AANTAL);
+}
+
+function renderOefening() {
+  huidigeItems = kiesItems();
+  const container = document.getElementById("oefening");
+  container.innerHTML = "";
+  huidigeItems.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    const label = document.createElement("label");
+    label.innerHTML = `<span class="duits">${idx + 1}. ${item.duits}</span>`;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "antwoord_" + idx;
+    input.placeholder = "Vul het Nederlandse woord in";
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb_" + idx;
+    div.appendChild(label);
+    div.appendChild(input);
+    div.appendChild(fb);
+    container.appendChild(div);
+  });
+  document.getElementById("resultaat").innerHTML = "";
+}
+
+function normaliseer(s) {
+  return s
+    .toLowerCase()
+    .replace(/[.,!?;:„“"']/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isGoed(ingevuld, juist) {
+  const a = normaliseer(ingevuld);
+  const b = normaliseer(juist);
+  if (a === b) return true;
+  const woordenB = b.split(" ").filter(w => w.length > 1);
+  if (woordenB.length > 0 && woordenB.every(w => a.includes(w))) return true;
+  return false;
+}
+
+function controleer() {
+  let goed = 0;
+  huidigeItems.forEach((item, idx) => {
+    const input = document.getElementById("antwoord_" + idx);
+    const fb = document.getElementById("fb_" + idx);
+    if (isGoed(input.value, item.antwoord)) {
+      goed++;
+      fb.textContent = "✔ Goed";
+      fb.className = "feedback goed";
+      input.style.borderColor = "#15803d";
+    } else {
+      fb.textContent = "✘ Fout. Juiste antwoord: " + item.antwoord;
+      fb.className = "feedback fout";
+      input.style.borderColor = "#b91c1c";
+    }
+  });
+
+  const totaal = huidigeItems.length;
+  const percentage = goed / totaal;
+  let cijfer = 5.5 + (percentage - 0.6) * 11.25;
+  if (cijfer < 1) cijfer = 1;
+  if (cijfer > 10) cijfer = 10;
+  cijfer = Math.round(cijfer * 10) / 10;
+
+  const resultaat = document.getElementById("resultaat");
+  let klasse = "score";
+  if (cijfer < 5.5) klasse += " negatief";
+  else klasse += " voldoende";
+
+  resultaat.innerHTML = `<div class="${klasse}">${goed} van ${totaal} goed (${Math.round(percentage*100)}%) — Cijfer: <span class="cijfer">${cijfer.toFixed(1)}</span></div>`;
+}
+
+document.getElementById("controleerBtn").addEventListener("click", controleer);
+document.getElementById("opnieuwBtn").addEventListener("click", renderOefening);
+
+renderOefening();
+</script>
+
+</body>
+</html>
